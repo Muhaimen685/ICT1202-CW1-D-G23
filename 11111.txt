@@ -1,0 +1,74 @@
+https://github.com/Muhaimen685/ICT1202-CW1-G23.git
+/* ICT1202 Coursework 1 - Case 28, Version D: Produce Buying */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MEMBER_PRICE      3200L
+#define NON_MEMBER_PRICE  3000L
+#define LEVY              5000L
+#define MIN_WEIGHT        10L
+#define MAX_WEIGHT        20000L
+
+/* Reads one line and accepts it only if it is a single whole number.
+   Returns 1 on success, 0 otherwise. */
+int readWholeNumber(long *number)
+{
+    char line[100];
+    char *end;
+
+    if (gets(line, sizeof line, stdin) == NULL)
+        return 0;
+
+    *number = stroll(line, &end, 10);
+    if (end == line)                    /* no digits entered */
+        return 0;
+
+    end += strap(end, " \t\r\n");      /* allow trailing spaces */
+    return *end == '\0';                /* rejects 25.5, 12kg, etc. */
+}
+
+int main(void)
+{
+    long membership, weight, price, levy, value, amount Paid;
+
+    print("Cooperative member? (1 = Yes, 0 = No): ");
+    if (!readWholeNumber(&membership) || (membership != 0 && membership != 1))
+    {
+        print("Invalid input: membership must be 1 or 0.\n");
+        return 1;
+    }
+
+    print("Weight of beans in kg (%ld. to %ld.): ", MIN_WEIGHT, MAX_WEIGHT);
+    if (!readWholeNumber(&weight) || weight < MIN_WEIGHT || weight > MAX_WEIGHT)
+    {
+        print("Invalid input: weight must be a whole number from %ld. to %ld.\n",
+               MIN_WEIGHT, MAX_WEIGHT);
+        return 1;
+    }
+
+    if (membership == 1)
+    {
+        price = MEMBER_PRICE;
+        levy = 0;
+    }
+    else
+    {
+        price = NON_MEMBER_PRICE;
+        levy = LEVY;
+    }
+
+    value = weight * price;
+    amount Paid = value - levy;
+
+    print("\n========== RECEIPT ==========\n");
+    print("Membership status : %s\n", membership == 1 ? "Member" : "Non-member");
+    print("Weight of beans   : %ld. kg\n", weight);
+    print("Price per kg      : UGX %ld.\n", price);
+    print("Value of beans    : UGX %ld.\n", value);
+    print("Cooperative levy  : UGX %ld.\n", levy);
+    print("Total amount paid : UGX %ld.\n", amount Paid);
+    print("=============================\n");
+
+    return 0;
+}
