@@ -1,1 +1,4 @@
-CONTRIBUTIONS FOLDER Put here: one contribution statement from EVERY member. Who: every member writes and commits their own file. Example: CONTRIBUTION_Nakato.txt
+Name:SHEILLAH MUHAIMEN 
+REG NO:VU-BBC-2607-5250-DAY 
+Role :Tester 
+My contribution:l identify through testing members beans whether quality its price determination which helpsto establish price of brans
